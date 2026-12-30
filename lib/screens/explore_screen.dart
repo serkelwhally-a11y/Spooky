@@ -56,7 +56,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         decoration:InputDecoration(prefixIcon:const Icon(Icons.search_rounded),hintText:'Search people or conversations',
           suffixIcon:_query.isEmpty?null:IconButton(onPressed:(){_search.clear();_onSearch('');},icon:const Icon(Icons.close_rounded)))),
       const SizedBox(height:22),
-      if (searching) ...[_searchResults()]
+      if (searching) _searchResults()
       else ...[
         Row(children:[const Expanded(child:Text('EXPLORE TOPICS',style:TextStyle(color:AppTheme.muted,fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1.2))),TextButton(onPressed:()=>setState(()=>_topicsFuture=SocialService.instance.getTopics()),child:const Text('Refresh',style:TextStyle(fontSize:11)))]),
         const SizedBox(height:9),
