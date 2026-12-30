@@ -56,8 +56,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
         decoration:InputDecoration(prefixIcon:const Icon(Icons.search_rounded),hintText:'Search people or conversations',
           suffixIcon:_query.isEmpty?null:IconButton(onPressed:(){_search.clear();_onSearch('');},icon:const Icon(Icons.close_rounded)))),
       const SizedBox(height:22),
-      if (searching) _searchResults()
-      else ...[
+      if (searching)
+        _searchResults()
+      else
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
         Row(children:[const Expanded(child:Text('EXPLORE TOPICS',style:TextStyle(color:AppTheme.muted,fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1.2))),TextButton(onPressed:()=>setState(()=>_topicsFuture=SocialService.instance.getTopics()),child:const Text('Refresh',style:TextStyle(fontSize:11)))]),
         const SizedBox(height:9),
         FutureBuilder<List<Map<String,dynamic>>>(future:_topicsFuture,builder:(context,snapshot){
@@ -81,7 +85,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
         const SizedBox(height:15),
         Container(padding:const EdgeInsets.all(17),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF302044),Color(0xFF211A30)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:AppTheme.line)),
           child:const Row(children:[Icon(Icons.auto_awesome_rounded,color:AppTheme.lavender,size:24),SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('A thought can start anywhere.',style:TextStyle(fontWeight:FontWeight.w800,fontSize:13)),SizedBox(height:4),Text('Find a topic, join the conversation, and let your voice be heard.',style:TextStyle(color:AppTheme.muted,fontSize:11,height:1.4))]))])),
-      ],
+          ],
+        ),
     ]);
   }
 
